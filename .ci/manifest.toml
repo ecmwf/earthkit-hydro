@@ -2,15 +2,6 @@
 [[deps]]
 build-type-input = "python-build-type"
 compiler-inputs = []
-package = "earthkit-data"
-python-version-input = "python-version"
-ref = "develop"
-repo = "ecmwf/earthkit-data"
-
-# A pure-Python upstream, built as Release.
-[[deps]]
-build-type-input = "python-build-type"
-compiler-inputs = []
 package = "earthkit-utils"
 python-version-input = "python-version"
 ref = "develop"

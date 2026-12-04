@@ -10,9 +10,8 @@ repo = "ecmwf/earthkit-utils"
 [matrix.test]
 triggers = ["upstream-change", "rebuild-request"]
 
-# The container and compiler of the eccodes, odc, and fdb builds that earthkit-data loads.
+# Ubuntu 24.04 and gcc 13, plus Rust for earthkit-hydro's extension.
 [matrix.test.defaults]
-build-type = "RelWithDebInfo"
 c-compiler = "gcc-13"
 container = "eccr.ecmwf.int/public-ci-images/ubuntu24.04-gcc13-gfortran13-boost-qt6-rust1.90"
 cxx-compiler = "g++-13"
@@ -36,7 +35,6 @@ allow-stale-deps = true
 ci-pre-commit = false
 ci-schedule = "from-dependencies+19"
 compiler-inputs = []
-fork-pull-requests = false
 full-history = true
 name = "earthkit-hydro"
 repo = "ecmwf/earthkit-hydro"

@@ -11,5 +11,4 @@ export USE_RUST=1
 cd "$CI_SOURCE_DIR"
 # Not python -m pytest: that would put the source tree, which lacks the Rust extension, on sys.path.
 pytest --cov-report term --cov-report xml:coverage.xml --cov ./
-python -m coverage report
 {% endblock %}

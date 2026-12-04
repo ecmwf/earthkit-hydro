@@ -1,0 +1,14 @@
+{% extends "ci-infrastructure/python-runner.sh.j2" %}
+{% block set_environment %}
+export CC="$(command -v {{ c_compiler_binary | sh }})" CXX="$(command -v {{ cxx_compiler_binary | sh }})"
+host="$(rustc -vV | sed -n 's/^host: //p')"
+export "CARGO_TARGET_$(tr 'a-z-' 'A-Z_' <<<"$host")_LINKER=$CC"
+# Build the extension, and make the tests use it rather than the pure-Python fallback.
+export USE_RUST=1
+{% endblock %}
+{% block test_requirements %}pytest pytest-cov{% endblock %}
+{% block test %}
+cd "$CI_SOURCE_DIR"
+# Not python -m pytest: that would put the source tree, which lacks the Rust extension, on sys.path.
+pytest --cov-report term --cov-report xml:coverage.xml --cov ./
+{% endblock %}

@@ -159,7 +159,7 @@ def load(
         try:
             with urlopen(uri.replace("river_network.joblib", "static/area.npy")) as response:
                 network._storage.area = np.load(BytesIO(response.read()))
-        except:
+        except Exception:
             network._storage.area = None
 
     return network

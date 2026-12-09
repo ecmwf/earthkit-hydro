@@ -15,6 +15,8 @@ from earthkit.hydro.data_structures._network import RiverNetwork
 # i.e. 0.1.dev90 -> 0.1
 ekh_version = ".".join(ekh_version.split(".")[:2])
 
+_DEFAULT_CACHE_DIR = tempfile.mkdtemp(suffix="_earthkit_hydro")
+
 
 def cache(func):
     """
@@ -37,7 +39,7 @@ def cache(func):
         river_network_format,
         source="file",
         use_cache=True,
-        cache_dir=None,
+        cache_dir=_DEFAULT_CACHE_DIR,
         cache_fname="{ekh_version}_{hash}.joblib",
         cache_compression=1,
     ):
@@ -71,8 +73,6 @@ def cache(func):
         earthkit.hydro.network_class.RiverNetwork
             The loaded river network.
         """
-        if cache_dir is None:
-            cache_dir = tempfile.mkdtemp(suffix="_earthkit_hydro")
         if use_cache:
             hashed_name = sha256(path.encode("utf-8")).hexdigest()
             cache_dir = cache_dir.format(ekh_version=ekh_version, hash=hashed_name)

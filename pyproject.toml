@@ -4,7 +4,7 @@ requires = ["setuptools>=77", "setuptools-rust", "setuptools_scm[toml]>=8"]
 
 [project]
 authors = [
-  {name = "European Centre for Medium-Range Weather Forecasts (ECMWF)", email = "software.support@ecmwf.int"}
+  { name = "European Centre for Medium-Range Weather Forecasts (ECMWF)", email = "software.support@ecmwf.int" }
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -31,8 +31,8 @@ dynamic = ["version", "readme"]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 maintainers = [
-  {name = "Oisín M. Morrison", email = "oisin.morrison@ecmwf.int"},
-  {name = "Corentin Carton de Wiart", email = "corentin.carton@ecmwf.int"}
+  { name = "Oisín M. Morrison", email = "oisin.morrison@ecmwf.int" },
+  { name = "Corentin Carton de Wiart", email = "corentin.carton@ecmwf.int" }
 ]
 name = "earthkit-hydro"
 requires-python = ">=3.10"
@@ -76,10 +76,10 @@ repository = "https://github.com/ecmwf/earthkit-hydro"
 
 # takes inspiration from https://github.com/pypa/cibuildwheel/discussions/1814
 [tool.cibuildwheel]
-skip = ["*musl*", "*-win_arm64"]  # ignore some problematic platforms
 linux.before-all = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal"
-linux.environment = {PATH = "$HOME/.cargo/bin:$PATH"}
+linux.environment = { PATH = "$HOME/.cargo/bin:$PATH" }
 macos.before-all = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal"
+skip = ["*musl*", "*-win_arm64"]  # ignore some problematic platforms
 windows.archs = "all"
 windows.before-all = "rustup target add aarch64-pc-windows-msvc i686-pc-windows-msvc x86_64-pc-windows-msvc"
 
@@ -109,7 +109,7 @@ quote-style = "double"
 include-package-data = true
 
 [tool.setuptools.dynamic]
-readme = {file = ["README.md"], content-type = "text/markdown"}
+readme = { file = ["README.md"], content-type = "text/markdown" }
 
 [tool.setuptools.packages.find]
 include = ["earthkit.hydro"]

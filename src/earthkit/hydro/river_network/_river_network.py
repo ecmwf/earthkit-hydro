@@ -5,8 +5,8 @@ from io import BytesIO
 from urllib.request import urlopen
 
 import numpy as np
-
 from earthkit.hydro._version import __version__ as ekh_version
+
 from earthkit.hydro.data_structures._network import RiverNetwork
 
 from ._cache import cache

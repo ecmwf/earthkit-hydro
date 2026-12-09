@@ -5,8 +5,10 @@ from earthkit.hydro._backends.numpy_backend import NumPyBackend
 from earthkit.hydro._utils.decorators import mask
 from earthkit.hydro.upstream import array
 
+
 def _area(xp, river_network, area):
     return river_network._storage.area
+
 
 def area(river_network, return_type=None):
     r"""

@@ -45,5 +45,5 @@ ref = "develop"
 repo = "ecmwf/earthkit"
 
 [[trigger-downstream]]
-repo = "ecmwf/danu"
 ref = "develop"
+repo = "ecmwf/danu"

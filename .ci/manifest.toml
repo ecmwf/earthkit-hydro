@@ -43,3 +43,7 @@ visibility = "public"
 [[trigger-downstream]]
 ref = "develop"
 repo = "ecmwf/earthkit"
+
+[[trigger-downstream]]
+repo = "ecmwf/danu"
+ref = "develop"
